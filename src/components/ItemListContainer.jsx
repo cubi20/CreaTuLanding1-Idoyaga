@@ -1,40 +1,31 @@
-const ItemListContainer = ({ greeting }) => {
-  return (
-    <section className="hero-section">
-      <div className="container text-center py-5">
-        <span className="badge bg-success mb-3 px-3 py-2">🔥 NUEVO LOCAL ONLINE</span>
-        <h1 className="display-3 fw-bold text-light mb-3">{greeting}</h1>
-        <p className="lead text-light opacity-75 mb-4">
-          Las mejores consolas, PC gaming y accesorios. Envíos a todo el país.
-        </p>
-        <div className="d-flex gap-3 justify-content-center flex-wrap">
-          <button className="btn btn-success btn-lg px-4">Ver catálogo</button>
-          <button className="btn btn-outline-light btn-lg px-4">Ofertas del día</button>
-        </div>
+import { useState, useEffect } from 'react'
+import { useParams } from 'react-router-dom'
+import { getProducts, getProductsByCategory } from '../asyncMock'
+import ItemList from './ItemList'
 
-        <div className="row mt-5 pt-4">
-          <div className="col-md-4 mb-3">
-            <div className="text-light">
-              <h3 className="fw-bold text-success">🚚</h3>
-              <h5>Envío gratis</h5>
-              <p className="opacity-75 small">En compras superiores a $50.000</p>
-            </div>
-          </div>
-          <div className="col-md-4 mb-3">
-            <div className="text-light">
-              <h3 className="fw-bold text-success">💳</h3>
-              <h5>12 cuotas sin interés</h5>
-              <p className="opacity-75 small">Con todas las tarjetas</p>
-            </div>
-          </div>
-          <div className="col-md-4 mb-3">
-            <div className="text-light">
-              <h3 className="fw-bold text-success">🎮</h3>
-              <h5>Productos originales</h5>
-              <p className="opacity-75 small">Garantía oficial</p>
-            </div>
-          </div>
-        </div>
+const ItemListContainer = ({ greeting }) => {
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const { categoryId } = useParams()
+
+  // categoryId va en las dependencias: al cambiar de categoría se vuelve a pedir el listado.
+  useEffect(() => {
+    let active = true
+    const request = categoryId ? getProductsByCategory(categoryId) : getProducts()
+    request
+      .then((data) => { if (active) setProducts(data) })
+      .finally(() => { if (active) setLoading(false) })
+
+    return () => { active = false }
+  }, [categoryId])
+
+  return (
+    <section className="catalog-section">
+      <div className="container py-5">
+        <h1 className="display-5 fw-bold text-light text-center mb-5">{greeting}</h1>
+        {loading
+          ? <p className="text-light text-center opacity-75">Cargando productos...</p>
+          : <ItemList products={products} />}
       </div>
     </section>
   )

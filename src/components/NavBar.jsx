@@ -1,10 +1,17 @@
+import { Link, NavLink } from 'react-router-dom'
 import CartWidget from './CartWidget'
+
+const categories = [
+  { id: 'consolas', label: 'Consolas' },
+  { id: 'pc-gaming', label: 'PC Gaming' },
+  { id: 'accesorios', label: 'Accesorios' },
+]
 
 const NavBar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
       <div className="container">
-        <a className="navbar-brand" href="#home">🎮 NovaTech</a>
+        <Link className="navbar-brand" to="/">🎮 NovaTech</Link>
         <button
           className="navbar-toggler"
           type="button"
@@ -15,12 +22,15 @@ const NavBar = () => {
         </button>
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto">
-            <li className="nav-item"><a className="nav-link" href="#consolas">Consolas</a></li>
-            <li className="nav-item"><a className="nav-link" href="#pc-gaming">PC Gaming</a></li>
-            <li className="nav-item"><a className="nav-link" href="#accesorios">Accesorios</a></li>
-            <li className="nav-item"><a className="nav-link" href="#ofertas">Ofertas</a></li>
+            {categories.map((cat) => (
+              <li className="nav-item" key={cat.id}>
+                <NavLink className="nav-link" to={`/category/${cat.id}`}>{cat.label}</NavLink>
+              </li>
+            ))}
           </ul>
-          <CartWidget />
+          <Link to="/" className="text-decoration-none">
+            <CartWidget />
+          </Link>
         </div>
       </div>
     </nav>

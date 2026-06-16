@@ -1,16 +1,40 @@
-# React + Vite
+# NovaTech — Crea Tu Landing (React JS, CoderHouse)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tienda gamer desarrollada como Proyecto Final de la Diplomatura. **Entrega 2: Navega las rutas.**
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + Vite 8
+- React Router DOM 7
+- Bootstrap 5
+- react-icons
 
-## React Compiler
+## Qué incluye esta entrega
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React Router** con `BrowserRouter`, `Routes` y `Route`, más una ruta 404 (`path="*"`).
+- Rutas: `/` (catálogo completo), `/category/:categoryId` (catálogo filtrado), `/item/:itemId` (detalle).
+- **Separación container / presentación:**
+  - Containers (estado + efectos): `ItemListContainer`, `ItemDetailContainer`.
+  - Presentación: `ItemList`, `Item`, `ItemDetail`, `ItemCount`, `NavBar`, `CartWidget`, `NotFound`.
+- Llamadas asíncronas con **Promises + setTimeout** en `src/asyncMock.js` (`getProducts`, `getProductsByCategory`, `getProductById`).
+- Listado con `Array.map()` y prop `key`.
+- `useParams()` para leer el segmento de la URL, usado en el array de dependencias del `useEffect`.
+- `ItemCount` dentro de `ItemDetail` (preparado para conectar al carrito en la próxima entrega).
 
-## Expanding the ESLint configuration
+## Cómo correr
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Rutas
+
+| Ruta                       | Vista                          |
+|----------------------------|--------------------------------|
+| `/`                        | Catálogo completo              |
+| `/category/:categoryId`    | Catálogo filtrado por categoría|
+| `/item/:itemId`            | Detalle de producto            |
+| `*`                        | 404 Not Found                  |
+
+Categorías disponibles: `consolas`, `pc-gaming`, `accesorios`.
