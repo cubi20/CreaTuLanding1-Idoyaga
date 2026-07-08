@@ -28,7 +28,7 @@ const NavBar = () => {
               </li>
             ))}
           </ul>
-          <Link to="/" className="text-decoration-none">
+          <Link to="/cart" className="text-decoration-none">
             <CartWidget />
           </Link>
         </div>

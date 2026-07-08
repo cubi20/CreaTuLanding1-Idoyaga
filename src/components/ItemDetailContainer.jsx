@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { getProductById } from '../asyncMock'
+import { getProductById } from '../services/firestore'
 import ItemDetail from './ItemDetail'
+import Loader from './Loader'
 
 const ItemDetailContainer = () => {
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const { itemId } = useParams()
 
-  // itemId va en las dependencias: al cambiar de producto se vuelve a pedir el detalle.
+  // itemId va en las dependencias: al cambiar de producto se vuelve a pedir el detalle a Firestore.
   useEffect(() => {
     let active = true
     getProductById(itemId)
@@ -20,11 +21,15 @@ const ItemDetailContainer = () => {
   }, [itemId])
 
   if (loading) {
-    return <p className="text-light text-center py-5 opacity-75">Cargando producto...</p>
+    return <Loader message="Cargando producto..." />
   }
 
   if (!product) {
-    return <p className="text-light text-center py-5 opacity-75">Producto no encontrado.</p>
+    return (
+      <p className="text-light text-center py-5 opacity-75">
+        Producto no encontrado.
+      </p>
+    )
   }
 
   return (

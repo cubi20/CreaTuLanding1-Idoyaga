@@ -1,4 +1,7 @@
-const products = [
+// Catálogo base de NovaTech.
+// Se usa una única vez para cargar la colección "products" en Firestore
+// (ver src/services/seed.js). En la app, los productos se leen SIEMPRE desde Firestore.
+export const products = [
   {
     id: '1',
     title: 'PlayStation 5 Slim',
@@ -81,26 +84,3 @@ const products = [
     description: 'Mouse inalámbrico ultraliviano, sensor de 26.000 DPI y hasta 90 horas de batería.',
   },
 ]
-
-export const getProducts = () => {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(products), 500)
-  })
-}
-
-export const getProductsByCategory = (categoryId) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(products.filter((product) => product.category === categoryId))
-    }, 500)
-  })
-}
-
-export const getProductById = (itemId) => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const product = products.find((product) => product.id === itemId)
-      product ? resolve(product) : reject(new Error('Producto no encontrado'))
-    }, 500)
-  })
-}
